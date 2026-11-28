@@ -1,5 +1,4 @@
-<img src="https://foruda.gitee.com/images/1679673773341074847/178e8451_1766278.png" width="50%" height="50%">
-<div style="height: 10px; clear: both;"></div>
+![输入图片说明](sql/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202026-11-28%20173028.png)
 
 - - -
 ## 平台简介
