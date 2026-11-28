@@ -1,0 +1,3 @@
+cn.silver.framework.encrypt.config.EncryptorAutoConfiguration
+cn.silver.framework.encrypt.config.ApiDecryptAutoConfiguration
+

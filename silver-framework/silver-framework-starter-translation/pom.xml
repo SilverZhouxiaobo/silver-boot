@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver.framework</groupId>
+        <artifactId>silver-framework</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>silver-framework-starter-translation</artifactId>
+
+    <description>
+        silver-framework-starter-translation 通用翻译功能
+    </description>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-json</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-system-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-oss-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-system-api</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

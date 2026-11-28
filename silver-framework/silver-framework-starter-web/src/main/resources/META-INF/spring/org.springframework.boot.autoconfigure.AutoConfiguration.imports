@@ -1,0 +1,5 @@
+cn.silver.framework.web.config.CaptchaConfig
+cn.silver.framework.web.config.FilterConfig
+cn.silver.framework.web.config.I18nConfig
+cn.silver.framework.web.config.ResourcesConfig
+cn.silver.framework.web.config.UndertowConfig

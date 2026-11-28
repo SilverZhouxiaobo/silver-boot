@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.silver.module.system.mapper.SysMenuMapper">
+
+    <resultMap type="cn.silver.module.system.domain.SysMenu" id="SysMenuResult">
+    </resultMap>
+
+    <select id="selectMenuIdByRoleId" resultType="java.lang.String">
+        select m.id
+        from sys_menu m
+        left join sys_role_menu rm on m.id = rm.menu_id
+        where rm.role_id = #{roleId}
+            and m.id not in (select m.pid from sys_menu m inner join sys_role_menu rm on m.id =
+            rm.menu_id and rm.role_id = #{roleId})
+        order by m.pid, m.sort
+    </select>
+
+    <select id="selectMenuPerms" resultType="java.lang.String">
+        select distinct m.code
+        from sys_menu m
+                 left join sys_role_menu rm on m.id = rm.menu_id
+                 left join sys_user_role sur on rm.role_id = sur.role_id
+    </select>
+
+    <select id="selectMenuPermsByUserId" parameterType="java.lang.String" resultType="java.lang.String">
+        select distinct m.code
+        from sys_menu m
+                 left join sys_role_menu rm on m.id = rm.menu_id
+                 left join sys_user_role sur on rm.role_id = sur.role_id
+                 left join sys_role result on result.id = sur.role_id
+        where m.status = '0'
+          and result.status = '0'
+          and sur.user_id = #{userId}
+    </select>
+
+    <select id="selectMenuPermsByRoleId" parameterType="java.lang.String" resultType="java.lang.String">
+        select distinct m.code
+        from sys_menu m
+                 left join sys_role_menu rm on m.id = rm.menu_id
+        where m.status = '0' and rm.role_id = #{roleId}
+    </select>
+</mapper>

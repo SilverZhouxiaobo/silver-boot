@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver.module</groupId>
+        <artifactId>silver-modules</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>silver-module-generator</artifactId>
+
+    <description>
+        generator 代码生成
+    </description>
+    <properties>
+        <velocity.version>2.3</velocity.version>
+    </properties>
+    <dependencies>
+        <!-- 通用工具-->
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-openapi</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-mybatisplus</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-log</artifactId>
+        </dependency>
+
+        <!-- velocity代码生成使用模板 -->
+        <dependency>
+            <groupId>org.apache.velocity</groupId>
+            <artifactId>velocity-engine-core</artifactId>
+            <version>${velocity.version}</version>
+        </dependency>
+    </dependencies>
+
+</project>

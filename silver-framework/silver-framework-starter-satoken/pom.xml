@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver.framework</groupId>
+        <artifactId>silver-framework</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>silver-framework-starter-satoken</artifactId>
+    <properties>
+        <satoken.version>1.38.0</satoken.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-openapi</artifactId>
+        </dependency>
+        <!-- RuoYi Common Redis-->
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-redis</artifactId>
+        </dependency>
+        <!-- Sa-Token 权限认证, 在线文档：http://sa-token.dev33.cn/ -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-spring-boot-starter</artifactId>
+            <version>${satoken.version}</version>
+        </dependency>
+        <!-- Sa-Token 整合 jwt -->
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-jwt</artifactId>
+            <version>${satoken.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>cn.hutool</groupId>
+                    <artifactId>hutool-all</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-core</artifactId>
+            <version>${satoken.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-system-api</artifactId>
+        </dependency>
+        <!--        <dependency>-->
+<!--            <groupId>cn.silver.module</groupId>-->
+<!--            <artifactId>silver-module-system-api</artifactId>-->
+<!--        </dependency>-->
+    </dependencies>
+
+</project>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver.framework</groupId>
+        <artifactId>silver-framework</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>silver-framework-starter-mybatisplus</artifactId>
+
+    <description>
+        silver-framework-starter-mybatis 数据库服务
+    </description>
+    <properties>
+        <p6spy.version>3.9.1</p6spy.version>
+        <jsqlparser.version>4.9</jsqlparser.version>
+        <dynamic-ds.version>4.1.3</dynamic-ds.version>
+        <mybatis-plus.version>3.5.7</mybatis-plus.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-openapi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-excel</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-satoken</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-mybatis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-log</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-idempotent</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-system-api</artifactId>
+        </dependency>
+        <!-- dynamic-datasource 多数据源-->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>dynamic-datasource-spring-boot-starter</artifactId>
+            <version>${dynamic-ds.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-boot-starter</artifactId>
+            <version>${mybatis-plus.version}</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.mybatis</groupId>
+                    <artifactId>mybatis-spring</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.github.jsqlparser</groupId>
+            <artifactId>jsqlparser</artifactId>
+            <version>${jsqlparser.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <!-- sql性能分析插件 -->
+        <dependency>
+            <groupId>p6spy</groupId>
+            <artifactId>p6spy</artifactId>
+            <version>${p6spy.version}</version>
+        </dependency>
+
+    </dependencies>
+
+</project>

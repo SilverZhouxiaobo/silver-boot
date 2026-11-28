@@ -1,0 +1,196 @@
+[
+  {
+    "name": "系统管理",
+    "code": "system",
+    "type": "M",
+    "path": "system",
+    "icon": "system",
+    "sort": 10,
+    "component": "Layout",
+    "children": [
+      {
+        "name": "用户管理",
+        "code": "user",
+        "type": "C",
+        "path": "user",
+        "component": "system/user/index",
+        "visible": true
+      },
+      {
+        "name": "组织管理",
+        "code": "dept",
+        "type": "C",
+        "path": "dept",
+        "component": "system/dept/index",
+        "visible": true
+      },
+      {
+        "name": "岗位管理",
+        "code": "post",
+        "type": "C",
+        "path": "post",
+        "component": "system/post/index",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "type": "M",
+    "name": "配置管理",
+    "code": "config",
+    "path": "config",
+    "icon": "config",
+    "sort": 10,
+    "component": "Layout",
+    "children": [
+      {
+        "type": "C",
+        "name": "参数配置",
+        "code": "param",
+        "path": "param",
+        "component": "config/param/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "字典配置",
+        "code": "dict",
+        "path": "dict",
+        "component": "config/dict/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "分类字典",
+        "code": "category",
+        "path": "category",
+        "component": "config/category/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "标签配置",
+        "code": "tag",
+        "path": "tag",
+        "component": "config/tag/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "序列号配置",
+        "code": "serial",
+        "path": "serial",
+        "component": "config/serial/index",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "type": "M",
+    "name": "权限管理",
+    "code": "authorize",
+    "path": "authorize",
+    "icon": "authorize",
+    "component": "Layout",
+    "children": [
+      {
+        "type": "C",
+        "name": "客户端管理",
+        "code": "client",
+        "path": "client",
+        "component": "authorize/client/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "租户管理",
+        "code": "tenant",
+        "path": "tenant",
+        "component": "authorize/tenant/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "角色管理",
+        "code": "role",
+        "path": "role",
+        "component": "authorize/role/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "菜单管理",
+        "code": "menu",
+        "path": "menu",
+        "component": "authorize/menu/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "外链管理",
+        "code": "external",
+        "path": "external",
+        "component": "authorize/external/index",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "type": "M",
+    "name": "系统运维",
+    "code": "devops",
+    "path": "devops",
+    "icon": "devops",
+    "component": "Layout",
+    "children": [
+      {
+        "type": "C",
+        "name": "在线用户",
+        "code": "online",
+        "path": "online",
+        "component": "devops/online/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "缓存监控",
+        "code": "cache",
+        "path": "cache",
+        "component": "devops/cache/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "服务监控",
+        "code": "server",
+        "path": "server",
+        "component": "devops/server/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "任务调度",
+        "code": "job",
+        "path": "job",
+        "component": "devops/job/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "访问记录",
+        "code": "login",
+        "path": "login",
+        "component": "devops/login/index",
+        "visible": true
+      },
+      {
+        "type": "C",
+        "name": "操作记录",
+        "code": "opera",
+        "path": "opera",
+        "component": "devops/opera/index",
+        "visible": true
+      }
+    ]
+  }
+]

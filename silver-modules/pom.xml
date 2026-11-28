@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver</groupId>
+        <artifactId>silver-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <groupId>cn.silver.module</groupId>
+    <artifactId>silver-modules</artifactId>
+    <packaging>pom</packaging>
+    <modelVersion>4.0.0</modelVersion>
+    <description>silverr-modules 业务模块</description>
+    <modules>
+        <module>silver-module-bom</module>
+        <module>silver-module-demo</module>
+        <module>silver-module-generator</module>
+        <module>silver-module-task</module>
+        <module>silver-module-system</module>
+        <module>silver-module-system-api</module>
+        <module>silver-module-oss</module>
+        <module>silver-module-message</module>
+        <module>silver-module-oss-api</module>
+        <module>silver-module-workflow</module>
+        <module>silver-module-monitor</module>
+    </modules>
+</project>

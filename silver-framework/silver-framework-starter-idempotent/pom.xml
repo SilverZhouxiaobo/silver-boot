@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver.framework</groupId>
+        <artifactId>silver-framework</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <artifactId>silver-framework-starter-idempotent</artifactId>
+
+    <description>.
+        silver-framework-starter-idempotent 幂等功能
+    </description>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-json</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-redis</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.hutool</groupId>
+            <artifactId>hutool-crypto</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-satoken</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-openapi</artifactId>
+        </dependency>
+
+    </dependencies>
+
+</project>

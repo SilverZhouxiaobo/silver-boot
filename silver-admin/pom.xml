@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>cn.silver</groupId>
+        <artifactId>silver-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <artifactId>silver-admin</artifactId>
+    <packaging>jar</packaging>
+    <description>web服务入口</description>
+    <properties>
+        <!-- 临时修复 snakeyaml 漏洞 -->
+        <snakeyaml.version>2.7</snakeyaml.version>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-admin</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-openapi</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-social</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>cn.silver.framework</groupId>
+            <artifactId>silver-framework-starter-mail</artifactId>
+        </dependency>
+        <!-- 系统管理 -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-system</artifactId>
+        </dependency>
+        <!-- 系统监控 -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-monitor</artifactId>
+        </dependency>
+        <!-- 消息管理 -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-message</artifactId>
+        </dependency>
+        <!-- 文件管理 -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-oss</artifactId>
+        </dependency>
+        <!-- 流程管理 -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-workflow</artifactId>
+        </dependency>
+        <!-- 异步任务调度 -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-task</artifactId>
+        </dependency>
+        <!--  demo模块  -->
+        <dependency>
+            <groupId>cn.silver.module</groupId>
+            <artifactId>silver-module-demo</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.yaml</groupId>
+                    <artifactId>snakeyaml</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+        <!-- Oracle -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc8</artifactId>
+        </dependency>
+        <!-- PostgreSql -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.yaml</groupId>
+            <artifactId>snakeyaml</artifactId>
+            <version>${snakeyaml.version}</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot.version}</version>
+                <configuration>
+                    <!-- 指定该Main Class为全局的唯一入口 -->
+                    <mainClass>cn.silver.SilverApplication</mainClass>
+                    <layout>ZIP</layout>
+                    <!--解决windows命令行窗口中文乱码-->
+                    <jvmArguments>-Dfile.encoding=UTF-8</jvmArguments>
+                    <attach>false</attach>
+                    <!-- 排除spring-boot-devtools依赖 -->
+                    <excludeDevtools>true</excludeDevtools>
+                    <!-- jar包中引入system系统路径jar包，此配置必须 -->
+                    <includeSystemScope>true</includeSystemScope>
+                    <!-- 当启用了 addResources，当运行应用程序时，任何src/main/resources文件夹都将添加到应用程序类路径（classpath）中，并且在（target/classes）中发现的所有重复项都将被删除 -->
+                    <addResources>true</addResources>
+                    <!-- <classifier>exec</classifier> -->
+                    <!-- 廋小包的打法 start  2024-02-02 ,如果要打成一个完整的运行jar包,把这一部份注释便可 ljk  -->
+                    <classifier>thin-exec</classifier>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- maven-dependency-plugin会把所依赖的jar包copy到指定目录 -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <!-- executions中的配置都很重要，按照上面的配置来就行了。outputDirectory指定了要将所依赖的jar包copy到哪个目录。要与maven-jar-plugin中的classpathPrefix一致 -->
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>${maven-jar-plugin.version}</version>
+            </plugin>
+            <!-- 时间插件 -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.4.0</version>
+                <executions>
+                    <execution>
+                        <id>timestamp-property</id>
+                        <configuration>
+                            <name>build.time</name>
+                            <pattern>yyyyMMdd_HHmmss</pattern>
+                            <locale>zh_CN</locale>
+                            <timeZone>GMT+8</timeZone>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+        <!--suppress UnresolvedMavenProperty -->
+        <finalName>${project.artifactId}-${profiles.active}-${project.version}-${build.time}</finalName>
+    </build>
+
+</project>

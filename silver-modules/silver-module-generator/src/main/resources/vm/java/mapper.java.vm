@@ -1,0 +1,14 @@
+package ${packageName}.mapper;
+
+import ${packageName}.domain.${ClassName};
+import ${packageName}.domain.vo.${ClassName}Vo;
+import cn.silver.framework.mybatis.mapper.BaseMapperFlex;
+
+/**
+ * ${functionName}Mapper接口
+ *
+ * @author ${author}
+ */
+public interface ${ClassName}Mapper extends BaseMapperPlus<${ClassName}, ${ClassName}Vo> {
+
+}

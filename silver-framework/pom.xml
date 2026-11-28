@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.silver</groupId>
+        <artifactId>silver-boot</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <groupId>cn.silver.framework</groupId>
+    <artifactId>silver-framework</artifactId>
+    <packaging>pom</packaging>
+    <modelVersion>4.0.0</modelVersion>
+    <description>
+        framework 组件模块
+    </description>
+    <modules>
+        <module>silver-framework-bom</module>
+        <module>silver-framework-starter-admin</module>
+        <module>silver-framework-starter-core</module>
+        <module>silver-framework-starter-encrypt</module>
+        <module>silver-framework-starter-social</module>
+        <module>silver-framework-starter-excel</module>
+        <module>silver-framework-starter-flowable</module>
+        <module>silver-framework-starter-idempotent</module>
+        <module>silver-framework-starter-powerjob</module>
+        <module>silver-framework-starter-log</module>
+        <module>silver-framework-starter-mail</module>
+        <module>silver-framework-starter-message</module>
+        <module>silver-framework-starter-mybatis</module>
+        <module>silver-framework-starter-mybatisflex</module>
+        <module>silver-framework-starter-mybatisplus</module>
+        <module>silver-framework-starter-openapi</module>
+        <module>silver-framework-starter-oss</module>
+        <module>silver-framework-starter-ratelimiter</module>
+        <module>silver-framework-starter-redis</module>
+        <module>silver-framework-starter-satoken</module>
+        <module>silver-framework-starter-security</module>
+        <module>silver-framework-starter-sms</module>
+        <module>silver-framework-starter-web</module>
+        <module>silver-framework-starter-translation</module>
+        <module>silver-framework-starter-sensitive</module>
+        <module>silver-framework-starter-json</module>
+        <module>silver-framework-starter-tenant</module>
+        <module>silver-framework-starter-websocket</module>
+    </modules>
+    <properties>
+        <alibaba-ttl.version>2.14.2</alibaba-ttl.version>
+    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>transmittable-thread-local</artifactId>
+                <version>${alibaba-ttl.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+</project>
